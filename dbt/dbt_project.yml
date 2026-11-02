@@ -1,0 +1,32 @@
+
+# Nombre del proyecto: solo minúsculas y guiones bajos.
+name: 'tp'
+version: '1.0.0'
+
+# Qué profile de ~/.dbt/profiles.yml usa este proyecto para conectarse.
+# Es el que se creó en la clase 0.
+profile: 'analytics'
+
+# Dónde busca dbt cada tipo de archivo.
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # carpetas que borra `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+# Configuración de los modelos, por carpeta.
+# Un config() dentro de un modelo reemplaza lo que se declara acá.
+models:
+  tp:
+    # Staging: limpia cada fuente por separado. Lógica liviana y pocos lectores.
+    staging:
+      +materialized: view
+    # Marts: el modelo del negocio. Se lee mucho y tiene joins y agregaciones.
+    marts:
+      +materialized: table
