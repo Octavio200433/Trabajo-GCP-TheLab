@@ -1,0 +1,12 @@
+# Entorno de Python: se reconstruye con `uv venv` y `uv pip install`
+.venv/
+
+# Lo que genera dbt al correr: se vuelve a generar en cada ejecución
+target/
+logs/
+dbt_packages/
+.user.yml
+
+# Credenciales y configuración personal: nunca van al repositorio
+profiles.yml
+*-key.json
