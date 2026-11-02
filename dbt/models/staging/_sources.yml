@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  # Las dos tablas cargadas en la parte 1, con su schema declarado.
+  - name: tp_raw
+    schema: tp_raw
+    tables:
+      - name: viajes
+      - name: clima
+
+  # La tabla pública de zonas. Está en otro proyecto, así que se indica
+  # con `database` (en BigQuery, database = proyecto).
+  - name: nyc_taxi
+    database: bigquery-public-data
+    schema: new_york_taxi_trips
+    tables:
+      - name: taxi_zone_geom
