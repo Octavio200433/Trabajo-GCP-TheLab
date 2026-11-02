@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_viajes
+    columns:
+      - name: dropoff_datetime
+        data_tests:
+          # safe.parse_datetime devuelve NULL si no entiende un formato:
+          # este test avisa si alguna fecha de bajada no se pudo convertir.
+          - not_null
+
+  - name: stg_clima
+    columns:
+      - name: fecha_hora
+        data_tests:
+          # Una medición por hora: si se repite, el join con viajes duplica filas.
+          - unique

@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: wide_viajes
+    columns:
+      - name: viaje_id
+        data_tests:
+          # Granularidad: una fila por viaje. Falla si algún join multiplicó filas.
+          - unique
