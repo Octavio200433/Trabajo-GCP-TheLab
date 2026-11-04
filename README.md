@@ -8,7 +8,7 @@ La partición y el clustering están declarados en el `config()` del modelo `wid
 
 La tabla está particionada por día sobre `fecha_subida`. Elegí la fecha de subida porque es la que se usa para definir si un viaje es válido (tiene que estar entre el 14 de septiembre y el 11 de octubre) y también es la que filtran las consultas, por ejemplo la pregunta 3 que pide un solo día. De esta forma una consulta sobre un día lee una sola partición de las 28 y eso ya se ve en el estimador antes de ejecutarla. Además cada día nuevo de viajes queda en su propia partición, que se puede vencer o reemplazar sin tocar el resto.
 
-Hay que aclarar que la tabla es chica (unos 47 MB) y cada partición queda muy lejos del tamaño a partir del cual Google recomienda particionar. Igual la particioné porque lo pide la consigna y porque una tabla de viajes crece todos los días, así que el diseño ya queda preparado para cuando el volumen lo justifique.
+Hay que aclarar que la tabla es chica y cada partición queda muy lejos del tamaño a partir del cual Google recomienda particionar. Igual la particioné porque lo pide la consigna y porque una tabla de viajes crece todos los días, así que el diseño ya queda preparado para cuando el volumen lo justifique.
 
 Para el clustering usé `borough` y `pickup_location_id`, en ese orden. Son las columnas que usan las preguntas para filtrar o agrupar: la 2 filtra por Manhattan y la 3 agrupa por zona de subida. Puse primero el borough porque cada zona pertenece a un solo distrito, entonces la tabla queda ordenada por distrito y dentro de cada distrito por zona. A diferencia de la partición, el ahorro del clustering no se ve en el estimador sino después, en los bytes facturados.
 
